@@ -1,0 +1,1 @@
+"""GitScope analysis application package."""

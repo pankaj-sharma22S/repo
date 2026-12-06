@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GitScope AI - Repository Architecture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/style.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.30.3/cytoscape.min.js" defer></script>
+<script src="/app.js" defer></script>
+</head>
+<body>
+<main class="shell">
+<aside class="sidebar">
+<a class="brand" href="/" aria-label="GitScope AI home"><span class="brand-mark">GS</span><span>GitScope <em>AI</em></span></a>
+<section class="repository-card" aria-labelledby="repo-label">
+<label id="repo-label" for="repository">GITHUB REPOSITORY</label>
+<div class="repo-control"><span aria-hidden="true">GH</span><input id="repository" value="" placeholder="owner/repository" autocomplete="off" /></div>
+<div class="repo-actions"><button id="connect-repo" type="button">Use repository</button><span id="repo-status">Select a GitHub repository</span></div>
+</section>
+<div class="capabilities">
+<span>WHAT THE ANALYZER READS</span>
+<ul>
+<li><i class="green"></i> GitHub metadata and recent commits</li>
+<li><i class="green"></i> README, setup, and source files</li>
+<li><i class="green"></i> GitHub Code Scanning alerts</li>
+<li><i class="green"></i> LLM summaries of files and scan findings</li>
+<li><i class="green"></i> Evidence-based component and import map</li>
+</ul>
+<p class="data-note">Security uses existing GitHub Code Scanning alerts; enable CodeQL or another scanner on the repository. This analyzer does not launch a new scan.</p>
+</div>
+<p class="sidebar-footer">Repository-grounded analysis<br /><span id="model-status">Checking model...</span></p>
+</aside>
+<section class="workspace">
+<header class="topbar"><div><p class="eyebrow">REPOSITORY ARCHITECTURE</p><h1>Understand how the project works</h1></div><span class="status"><i></i> Ready</span></header>
+<section id="chat" class="chat" aria-live="polite">
+<article class="intro">
+<span class="spark">GS</span><h2>Start with the actual code</h2>
+<p>Use live GitHub metadata, recent commits, workflow runs, documentation, and representative source files to ground each answer.</p>
+<details class="workflow-preview">
+<summary>View the agentic analysis workflow</summary>
+<img src="/api/graph.png" alt="GitScope agent workflow from request routing through GitHub MCP evidence, LLM analysis, graph building, and response." />
+<a href="/api/graph.png" download="graph.png">Download graph.png</a>
+</details>
+<div class="suggestions">
+<button type="button" data-prompt="Explain the project goal, its main parts, and the user request flow.">Explain the project and workflow</button>
+<button type="button" data-prompt="Summarize what each major module does and how data moves between them.">Map the major components</button>
+<button type="button" data-prompt="Describe the security controls visible in the code and what cannot be verified.">Review documented security controls</button>
+</div>
+</article>
+</section>
+<form id="composer" class="composer">
+<label class="sr-only" for="prompt">Ask about this repository</label>
+<textarea id="prompt" rows="1" placeholder="Ask what the project solves or how its data flows..." required></textarea>
+<button id="send" type="submit" aria-label="Analyze repository"><span>Analyze</span><b>Enter</b></button>
+</form>
+</section>
+</main>
+</body>
+</html>
